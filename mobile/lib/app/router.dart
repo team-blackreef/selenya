@@ -118,6 +118,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (_, state) {
       final welcoming = state.matchedLocation == Routes.onboarding;
       if (!onboarded.value) return welcoming ? null : Routes.onboarding;
+      if (state.matchedLocation == Routes.assistant &&
+          !ref.read(assistantOnProvider)) {
+        return Routes.today;
+      }
       return welcoming ? Routes.today : null;
     },
     routes: [
@@ -255,6 +259,7 @@ class _TabsState extends ConsumerState<_Tabs> {
     if (!mounted) return;
     await showUpdateNotice(
       context,
+      assistant: ref.read(assistantOnProvider),
       shared: sharing.isNotEmpty,
       subscriptionToken:
           ref.read(assistantAllowedProvider) && isSubscriptionToken(key ?? ''),

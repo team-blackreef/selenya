@@ -82,6 +82,7 @@ class SummaryPage extends ConsumerWidget {
           ref.watch(regimensProvider).value ?? const [],
         );
     return SummaryScreen(
+      assistant: ref.watch(assistantOnProvider),
       onAnswer: asks ? () => chooseMethod(context, ref, answer) : null,
       onCloseQuestion: () => trySave(
         context,

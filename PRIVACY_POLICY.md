@@ -1,6 +1,6 @@
 # Selenya Privacy Policy
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-30
 
 Selenya is a local-first menstrual and reproductive health tracker. This policy
 says what data the app handles and where it goes. If anything here does not match
@@ -11,9 +11,9 @@ what the app does, please open an issue at
 
 - What you log is stored encrypted on your device. Selenya has no accounts and
   no server that collects your data.
-- Your data leaves the device only when you use one of these: the AI assistant,
-  or sharing, printing or saving a file or report. Restoring a cloud backup, and
-  deleting one, also contacts the backup server you chose.
+- Your data leaves the device only when you share, print or save a file or report.
+  Restoring a cloud backup, and deleting one, also contacts the backup server you
+  chose.
 - There are no ads, analytics, crash reporting or tracking identifiers.
 
 ## Data stored on your device
@@ -23,7 +23,7 @@ what the app does, please open an issue at
 - Your health profile, contraception history, settings and bookmarks
 - Predictions, which are worked out from the above
 - A PIN, if you set one, stored as a salted PBKDF2 hash
-- An API key for the AI assistant, if you add one
+- An API key for the AI assistant, if you added one in an earlier version
 
 Records are encrypted with AES-256-GCM. The key, and any API key, are protected by
 the Android Keystore or the iOS Keychain. The app is excluded from Android's
@@ -50,22 +50,11 @@ all data" destroys its key, so it can no longer be read.
 On Android, Selenya does not read from or write to Health Connect or any other
 health service. The iPhone version cannot import from Apple Health yet.
 
-## Optional: AI assistant
+## AI assistant
 
-Off until you add your own API key for Anthropic, OpenAI or OpenRouter. It stays off
-for people under 18 and when Selenya does not know your age. A key you saved before
-stays on your device, unused, until you remove it.
-
-- When you send a message, the message, the earlier messages in that chat and the
-  tracker categories you ticked go straight from your device to the provider you
-  chose. There is no Selenya server in between.
-- Beside the message box Selenya names the company that gets your messages, and asks
-  you not to include anything you need to keep private.
-- OpenRouter passes your messages to the company that runs the model you choose.
-- Selenya does not save the chat. It is gone when you close the assistant.
-- Your key is sent only to that provider.
-- The provider handles what you send under its own terms and privacy policy.
-  Please read them first.
+This version has no AI assistant, so no questions or health data are sent to an AI
+provider. An API key you saved in an earlier version stays on your device, unused.
+"Delete all data" removes it.
 
 ## Optional: restoring a cloud backup
 

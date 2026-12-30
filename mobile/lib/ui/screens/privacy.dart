@@ -228,6 +228,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen>
     final provider = aiKeyNames.containsKey(settings[SK.aiProvider])
         ? settings[SK.aiProvider]!
         : 'anthropic';
+    final assistant = ref.watch(assistantOnProvider);
     final allowed = ref.watch(assistantAllowedProvider);
     final connected = allowed ? facts?.aiKeys.contains(provider) : false;
     return RowsCard(
@@ -251,6 +252,9 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen>
         PetalRow(
           title: 'Assistant',
           text: switch (connected) {
+            _ when !assistant =>
+              'Not available in this version, so no questions are sent.'
+                  '${facts?.aiKeys.isNotEmpty ?? false ? ' A key you saved stays on this phone, unused.' : ''}',
             null => 'Checking…',
             false when !allowed =>
               'Only for people aged 18 or over, so no questions are sent.',

@@ -20,8 +20,8 @@ over it as an update.
   AI key are left out, and ignored when an older file is imported.
 - **Reminders can come a little late.** The exact alarm permission is gone.
 - Backup server addresses must use https.
-- **Claude subscription tokens no longer work in the AI assistant.** Use an API key.
-  Anthropic does not allow other apps to use subscription logins.
+- **The AI assistant is not in this version.** A key you saved stays on your phone,
+  unused. "Delete all data" removes it.
 - The app tells you about these changes once, after the update.
 
 ### Added

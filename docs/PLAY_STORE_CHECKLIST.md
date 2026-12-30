@@ -28,8 +28,8 @@ developer account, so the permissions and import button were removed
    - feature graphic 1024×500, not yet made;
    - at least 2 phone screenshots, see `docs/store-screenshots/`.
      These still show the old logo; retake them after the redesign.
-6. **Content rating:** answer the IARC questionnaire honestly, including the
-   AI assistant and no ads.
+6. **Content rating:** answer the IARC questionnaire honestly. This
+   release has no AI assistant and no ads.
 7. **Data Safety form:** use `docs/PLAY_CONSOLE_SUBMISSION_DATA.md`. The answers
    differ from those of the earlier version.
 8. **Target audience:** not directed at children (see `PRIVACY_POLICY.md`).

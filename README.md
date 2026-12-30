@@ -11,7 +11,7 @@
 
 **An open-source, local-first cycle, fertility, pregnancy and perimenopause
 companion.** No account and no server that collects your data. What you log stays
-encrypted on your device unless you share it or use the optional AI assistant.
+encrypted on your device unless you share it.
 
 > **Work in progress.** Selenya is not on the App Store, and on Google Play only
 > in closed testing. Do not rely on it as your only record of your health data.
@@ -81,9 +81,7 @@ app and the Workers use pnpm: `pnpm install`, then `pnpm test`.
   and imports either.
 - **Cloud backups** from the original app can be restored or deleted. This app does
   not make new ones.
-- **The AI assistant is optional** and needs your own key for Anthropic, OpenAI or
-  OpenRouter (free models only). Only the categories you tick for a message are
-  sent.
+- **No AI assistant in this version.** Nothing is sent to an AI provider.
 - **No health import on Android.** Selenya does not use Health Connect.
 
 See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).

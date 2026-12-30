@@ -66,7 +66,9 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     final provider = aiKeyNames.containsKey(settings[SK.aiProvider])
         ? settings[SK.aiProvider]!
         : 'anthropic';
+    final assistant = ref.watch(assistantOnProvider);
     final allowed = ref.watch(assistantAllowedProvider);
+    final anySaved = articles.any((a) => saved.contains(a.slug));
     final connected = keys?.contains(provider);
 
     // The goal's topic goes first.
@@ -96,28 +98,30 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
                   ? _topic(categories[i + 1])
                   : const SizedBox.shrink(),
             ),
-          RowsCard(
-            rows: [
-              if (articles.any((a) => saved.contains(a.slug)))
-                CardRow(
-                  title: 'Saved',
-                  text: _count(
-                    articles.where((a) => saved.contains(a.slug)).length,
+          if (anySaved || assistant)
+            RowsCard(
+              rows: [
+                if (anySaved)
+                  CardRow(
+                    title: 'Saved',
+                    text: _count(
+                      articles.where((a) => saved.contains(a.slug)).length,
+                    ),
+                    glyph: Glyphs.check,
+                    onTap: () => _openList(null),
                   ),
-                  glyph: Glyphs.check,
-                  onTap: () => _openList(null),
-                ),
-              _assistant(
-                text: !allowed
-                    ? 'For adults only'
-                    : switch (connected) {
-                        null => null,
-                        true => 'Ask a question',
-                        false => 'Off',
-                      },
-              ),
-            ],
-          ),
+                if (assistant)
+                  _assistant(
+                    text: !allowed
+                        ? 'For adults only'
+                        : switch (connected) {
+                            null => null,
+                            true => 'Ask a question',
+                            false => 'Off',
+                          },
+                  ),
+              ],
+            ),
         ],
       ],
     );

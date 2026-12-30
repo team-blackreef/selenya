@@ -136,6 +136,9 @@ class TestApp {
   WidgetService widgets = const UnavailableWidgets();
   final legacy = FakeLegacyData();
 
+  /// Whether the app has the assistant. Store builds do not.
+  bool assistant = true;
+
   /// Whether the opening plays at the start.
   bool opening = false;
   late ProviderContainer container;
@@ -190,6 +193,7 @@ class TestApp {
         httpProvider.overrideWithValue(client),
         clockProvider.overrideWithValue(() => now),
         openingOnProvider.overrideWithValue(opening),
+        assistantOnProvider.overrideWithValue(assistant),
         notificationsProvider.overrideWithValue(
           notifications ?? const UnavailableNotifications(),
         ),

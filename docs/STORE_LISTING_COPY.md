@@ -24,7 +24,7 @@ lawsuits over it. Selenya has no account and no server that collects what you lo
 
 **Stored on your phone, encrypted.** Your cycle, symptoms, temperature, mood,
 sleep and notes are encrypted on your device. They leave it only when you choose:
-when you ask the optional AI assistant something, or share, print or export a file.
+when you share, print or export a file.
 
 **Track what matters to you.**
 • Period, flow and cycle estimates, shown as ranges
@@ -39,10 +39,6 @@ when you ask the optional AI assistant something, or share, print or export a fi
 • Export and import, with a passphrase if you want one
 • PIN and biometric lock
 • Reminders with neutral wording
-
-**Optional AI assistant.** Add your own API key for Anthropic, OpenAI or OpenRouter.
-Your message and the categories you tick go straight to that provider, and to
-nobody else.
 
 **No ads. No analytics. No tracking.**
 

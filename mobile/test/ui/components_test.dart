@@ -132,6 +132,8 @@ void main() {
       unawaited(
         showUpdateNotice(
           page,
+          // Both lines at once, for the longest notice.
+          assistant: false,
           shared: true,
           subscriptionToken: true,
         ).then((_) => closed = true),

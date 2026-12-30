@@ -42,8 +42,12 @@ class SummaryScreen extends StatefulWidget {
     this.onAnswer,
     this.onCloseQuestion,
     this.enters = false,
+    this.assistant = false,
   });
   final SummaryModel model;
+
+  /// Whether this version has the assistant.
+  final bool assistant;
 
   /// Turns true when the opening hands over: the petals on the ring become the
   /// user's own days and the rest of the page rises into place.
@@ -158,7 +162,7 @@ class _SummaryScreenState extends State<SummaryScreen>
             )
           else
             ..._cycleCards(),
-          libraryCard(widget.onOpen),
+          libraryCard(widget.onOpen, assistant: widget.assistant),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.s12),
             child: Text(

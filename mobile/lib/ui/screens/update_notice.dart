@@ -7,6 +7,7 @@ import '../design/rows.dart';
 /// change they could otherwise only find out by missing something.
 Future<void> showUpdateNotice(
   BuildContext context, {
+  required bool assistant,
   required bool shared,
   required bool subscriptionToken,
 }) => showDialog<void>(
@@ -46,6 +47,11 @@ Future<void> showUpdateNotice(
               'Reminders can be a little late',
               'Selenya no longer asks for exact alarms.',
             ),
+            if (!assistant)
+              (
+                'No AI assistant',
+                'It is not in this version. A key you saved stays on this phone, unused.',
+              ),
             if (subscriptionToken)
               (
                 'Your AI assistant needs a new key',

@@ -148,18 +148,19 @@ class _YouScreenState extends ConsumerState<YouScreen> with PageActions {
               glyph: Glyphs.article,
               onTap: () => _open(Routes.insights),
             ),
-            CardRow(
-              title: 'Assistant',
-              text: !ref.watch(assistantAllowedProvider)
-                  ? 'For adults only'
-                  : switch (facts?.aiKeys.contains(_provider(settings))) {
-                      null => null,
-                      true => 'On',
-                      false => 'Off',
-                    },
-              glyph: Glyphs.assistant,
-              onTap: () => _open(Routes.assistant),
-            ),
+            if (ref.watch(assistantOnProvider))
+              CardRow(
+                title: 'Assistant',
+                text: !ref.watch(assistantAllowedProvider)
+                    ? 'For adults only'
+                    : switch (facts?.aiKeys.contains(_provider(settings))) {
+                        null => null,
+                        true => 'On',
+                        false => 'Off',
+                      },
+                glyph: Glyphs.assistant,
+                onTap: () => _open(Routes.assistant),
+              ),
           ],
         ),
         RowsCard(

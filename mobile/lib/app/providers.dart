@@ -155,13 +155,21 @@ final partnerViewProvider = Provider<({bool active, String label})>((ref) {
   return (active: true, label: label.isEmpty ? 'your partner\'s' : label);
 });
 
+/// Whether this version has the assistant. Store builds leave it out. Build with
+/// `--dart-define=ASSISTANT=true` to have it.
+final assistantOnProvider = Provider<bool>(
+  (ref) => const bool.fromEnvironment('ASSISTANT'),
+);
+
 /// Whether the AI may be used here. Off until the age is known.
 final assistantAllowedProvider = Provider<bool>(
-  (ref) => assistantAllowed(
-    year: int.parse(ref.watch(todayProvider).substring(0, 4)),
-    profile: ref.watch(profileProvider).value,
-    settings: ref.watch(settingsProvider).value ?? const {},
-  ),
+  (ref) =>
+      ref.watch(assistantOnProvider) &&
+      assistantAllowed(
+        year: int.parse(ref.watch(todayProvider).substring(0, 4)),
+        profile: ref.watch(profileProvider).value,
+        settings: ref.watch(settingsProvider).value ?? const {},
+      ),
 );
 
 /// Light or dark as chosen in the app. Null follows the phone.

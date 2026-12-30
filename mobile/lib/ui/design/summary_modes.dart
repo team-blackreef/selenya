@@ -22,17 +22,20 @@ Widget partnerNotice(String label) => NoticeCard(
   glyph: Glyphs.partner,
 );
 
-/// Every article, the search in them and the assistant.
-Widget libraryCard(ValueChanged<String> onOpen) => RowsCard(
-  rows: [
-    CardRow(
-      title: 'All articles and assistant',
-      text: 'Read, search or ask a question.',
-      glyph: Glyphs.search,
-      onTap: () => onOpen(Routes.insights),
-    ),
-  ],
-);
+/// Every article, the search in them and the assistant, if there is one.
+Widget libraryCard(ValueChanged<String> onOpen, {required bool assistant}) =>
+    RowsCard(
+      rows: [
+        CardRow(
+          title: assistant ? 'All articles and assistant' : 'All articles',
+          text: assistant
+              ? 'Read, search or ask a question.'
+              : 'Read or search.',
+          glyph: Glyphs.search,
+          onTap: () => onOpen(Routes.insights),
+        ),
+      ],
+    );
 
 /// The article that suits the day.
 Widget readingCard(TodayModel model, ValueChanged<String> onOpen) {
